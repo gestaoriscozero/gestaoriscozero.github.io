@@ -226,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   <div class="wrap">
     <a class="logo" href="#"><img src="grz-icon.svg" alt="">GRZ<small>by KeepCoding</small></a>
     <nav><a href="#como">Como funciona</a><a href="#checklist">O que analisamos</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
-    <a class="btn btn-cy wa" href="#" data-msg="Olá! Quero meu diagnóstico grátis do Google Meu Negócio com o GRZ.">Diagnóstico grátis</a>
+    <a class="btn btn-cy" href="https://hub.riscozero.app/" target="_blank" rel="noopener">Diagnóstico grátis</a>
   </div>
 </header>
 
@@ -236,8 +236,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <span class="eyebrow">Diagnóstico grátis em 30 segundos</span>
       <h1>Por que seu concorrente aparece <em>antes de você</em> no Google?</h1>
       <p class="lead">O GRZ analisa seu Google Meu Negócio, compara com os concorrentes da sua rua e mostra exatamente o que falta pra você subir — ou deixa um especialista fazer por você.</p>
-      <form class="search" onsubmit="return diag(this)">
-        <input name="q" placeholder="Nome ou endereço do seu negócio" aria-label="Nome ou endereço do seu negócio" required>
+      <form class="search" action="https://hub.riscozero.app/" method="get" target="_blank" onsubmit="return diag()">
+        <input placeholder="Nome ou endereço do seu negócio" aria-label="Nome ou endereço do seu negócio">
         <button class="btn btn-cy" type="submit">Diagnosticar</button>
       </form>
       <div class="pills" aria-label="Exemplos de segmento">
@@ -297,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
         <span class="eyebrow">O GRZ mostra o porquê</span>
         <h3>Não é sorte. É uma lista de coisas que o seu concorrente fez e você ainda não.</h3>
         <p>O GRZ coloca seu perfil lado a lado com os concorrentes da sua região e aponta, item por item, onde você está perdendo — e quanto cada correção vale.</p>
-        <a class="btn btn-cy wa" href="#" data-msg="Olá! Quero ver como meu negócio está contra os concorrentes no Google.">Comparar com meus concorrentes</a>
+        <a class="btn btn-cy" href="https://hub.riscozero.app/" target="_blank" rel="noopener">Comparar com meus concorrentes</a>
       </div>
     </div>
   </div>
@@ -365,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
         <h3>Grátis</h3><p class="for">Pra quem quer saber onde está</p>
         <div class="price">R$ 0<small>/mês</small></div>
         <ul><li>Diagnóstico ilimitado</li><li>Score + 4 dimensões</li><li>Ranking dos concorrentes</li><li>Lista de ações por impacto</li></ul>
-        <a class="btn btn-ghost wa" href="#" data-msg="Olá! Quero começar grátis no GRZ.">Começar grátis</a>
+        <a class="btn btn-ghost" href="https://hub.riscozero.app/" target="_blank" rel="noopener">Começar grátis</a>
       </div>
       <div class="plan rv">
         <h3>Pro</h3><p class="for">Pra quem resolve sozinho</p>
@@ -420,8 +420,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
     <span class="eyebrow">Leva 30 segundos</span>
     <h2>Descubra hoje o que está te escondendo no Google.</h2>
     <p>Diagnóstico grátis. Sem cartão. Sem compromisso.</p>
-    <form class="search" onsubmit="return diag(this)">
-      <input name="q" placeholder="Nome ou endereço do seu negócio" aria-label="Nome ou endereço do seu negócio" required>
+    <form class="search" action="https://hub.riscozero.app/" method="get" target="_blank" onsubmit="return diag()">
+      <input placeholder="Nome ou endereço do seu negócio" aria-label="Nome ou endereço do seu negócio">
       <button class="btn btn-cy" type="submit">Diagnosticar agora</button>
     </form>
     <div class="cta-row"><a class="btn btn-wa wa" href="#" data-msg="Olá! Vim pelo site do GRZ e quero melhorar meu Google Meu Negócio.">💬 Chamar no WhatsApp</a></div>
@@ -442,7 +442,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 const WA='55329999430013';
 const waLink=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll('.wa').forEach(a=>{a.href=waLink(a.dataset.msg||'Olá! Vim pelo site do GRZ.');a.target='_blank';a.rel='noopener'});
-function diag(f){const q=f.q.value.trim();if(!q)return false;window.open(waLink(`Olá! Quero o diagnóstico grátis do GRZ para: ${q}`),'_blank','noopener');return false}
+function diag(){window.open('https://hub.riscozero.app/','_blank','noopener');return false}
 document.querySelectorAll('.pills button').forEach(b=>b.onclick=()=>{const i=document.querySelector('.hero input');i.value=b.textContent+' — ';i.focus()});
 
 // Termômetro
