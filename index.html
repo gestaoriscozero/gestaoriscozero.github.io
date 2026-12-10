@@ -371,14 +371,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       </div>
       <div class="plan rv">
         <h3>Pro</h3><p class="for">Pra quem resolve sozinho</p>
-        <div class="price">R$ 49,90<small>/mês</small></div>
+        <div class="price">R$ 49,00<small>/mês</small></div>
         <ul><li>Tudo do Grátis</li><li>Passo a passo de cada ação</li><li>Modelos de resposta a avaliações</li><li>Relatório mensal em PDF</li><li>Histórico de 12 meses</li><li>Alertas diários detalhados</li><li>1 negócio acompanhado</li></ul>
-        <a class="btn btn-ghost wa" href="#" data-msg="Olá! Tenho interesse no plano Pro do GRZ (R$ 49,90).">Assinar Pro</a>
+        <a class="btn btn-ghost wa" href="#" data-msg="Olá! Tenho interesse no plano Pro do GRZ (R$ 49,00).">Assinar Pro</a>
       </div>
       <div class="plan hot rv">
         <span class="badge">🔥 Preço promocional por tempo limitado</span>
         <h3>Especialista</h3><p class="for">Pra quem quer alguém fazendo por você</p>
-        <div class="price">R$ 99,90<small>/mês</small></div>
+        <div class="price">R$ 99,00<small>/mês</small></div>
         <ul><li>Tudo do Pro</li><li><b>Especialista executa as ações no seu Google</b></li><li>Responde suas avaliações</li><li>Auditoria inicial + plano de 30 dias</li><li>WhatsApp direto com o especialista</li><li>App instalado no celular e/ou computador do cliente</li></ul>
         <a class="btn btn-wa wa" href="#" data-msg="Olá! Quero o plano Especialista do GRZ — que vocês cuidem do meu Google Meu Negócio.">Falar com o especialista</a>
       </div>
@@ -441,7 +441,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 
 <script>
 // WhatsApp — número informado: 32 99994-30013 (conferir)
-const WA='55329999430013';
+const WA='5532999228943';
 const waLink=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll('.wa').forEach(a=>{a.href=waLink(a.dataset.msg||'Olá! Vim pelo site do GRZ.');a.target='_blank';a.rel='noopener'});
 function diag(){window.open('https://hub.riscozero.app/','_blank','noopener');return false}
