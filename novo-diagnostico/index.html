@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Diagnóstico grátis do Perfil da Empresa · GRZ (protótipo)</title>
+<link rel="icon" href="grz-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block" rel="stylesheet">
+<style>
+:root{
+  /* cor-base (paleta de referência) */
+  --blue:#4285F4; --red:#EA4335; --yellow:#FBBC05; --green:#34A853;
+  /* semânticas */
+  --color-bg:#FFFFFF; --color-surface:#F8F9FA; --color-surface-2:#F1F3F4;
+  --color-outline:#DADCE0; --color-outline-soft:#E8EAED;
+  --color-text:#202124; --color-text-2:#3C4043; --color-text-3:#4D5156;
+  --color-primary:#1A73E8; --color-primary-hover:#1765CC; --color-on-primary:#FFFFFF;
+  --color-primary-soft:#E8F0FE;
+  --color-success:#188038; --color-success-soft:#E6F4EA;
+  --color-warning:#B06000; --color-warning-soft:#FEF7E0;
+  --color-danger:#C5221F;  --color-danger-soft:#FCE8E6;
+  --color-star:#FBBC05; --color-link:#1A0DAB;
+  --color-whatsapp:#1E8E3E;
+  /* tipografia */
+  --font:"Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-display:clamp(2rem,6vw,3.25rem); --fs-h1:clamp(1.625rem,4vw,2.25rem); --fs-h2:1.375rem;
+  --fs-title:1rem; --fs-body:1rem; --fs-small:.875rem; --fs-label:.75rem;
+  /* raios */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:28px; --r-pill:999px;
+  /* sombras (elevação M3) */
+  --e1:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);
+  --e2:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);
+  --e3:0 4px 8px 3px rgba(60,64,67,.15),0 1px 3px rgba(60,64,67,.3);
+  /* espaços (múltiplos de 4) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:56px;
+  --ease:cubic-bezier(.2,0,0,1); --dur:220ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--color-text);background:var(--color-bg);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100svh}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";user-select:none}
+.ms.sm{font-size:20px}
+button,input{font:inherit;color:inherit}
+a{color:var(--color-primary)}
+:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px;border-radius:var(--r-xs)}
+.n{font-variant-numeric:tabular-nums}
+
+/* faixa 4 cores */
+.stripe{height:6px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stripe i:nth-child(1){background:var(--blue)}.stripe i:nth-child(2){background:var(--red)}
+.stripe i:nth-child(3){background:var(--yellow)}.stripe i:nth-child(4){background:var(--green)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-outline-soft)}
+.top-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  padding:var(--s3) max(var(--s4),env(safe-area-inset-right)) var(--s3) max(var(--s4),env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:var(--s2);font-weight:700;font-size:1.0625rem;text-decoration:none;color:var(--color-text)}
+.brand img{width:32px;height:32px}
+.brand small{font-weight:500;color:var(--color-text-2)}
+.seal{display:inline-flex;align-items:center;gap:var(--s2);border:1px solid var(--color-outline);border-radius:var(--r-pill);padding:6px 14px;font-size:var(--fs-small);font-weight:500;color:var(--color-text)}
+.seal::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+@media (max-width:719px){.seal{display:none}.brand small{display:none}}
+
+main{max-width:1120px;margin:0 auto;padding:var(--s8) max(var(--s4),env(safe-area-inset-right)) calc(var(--s16) + env(safe-area-inset-bottom)) max(var(--s4),env(safe-area-inset-left))}
+.screen{display:none;animation:in var(--dur) var(--ease)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+
+/* stepper */
+.steps{display:flex;gap:var(--s2);align-items:center;font-size:var(--fs-small);color:var(--color-text-2);margin-bottom:var(--s6);flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:var(--color-surface-2);color:var(--color-text-2)}
+.step.on b{background:var(--color-primary);color:var(--color-on-primary)}
+.step.done b{background:var(--color-success);color:#fff}
+.step.on{color:var(--color-text);font-weight:600}
+.steps hr{width:20px;border:0;border-top:1px solid var(--color-outline)}
+@media (max-width:479px){.steps hr{width:8px}.steps{gap:6px;flex-wrap:nowrap;font-size:.8125rem}}
+
+/* tipografia */
+.eyebrow{font-size:var(--fs-label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-2)}
+h1.display{font-size:var(--fs-display);line-height:1.08;letter-spacing:-.025em;font-weight:750;font-variation-settings:"opsz" 96}
+h1{font-size:var(--fs-h1);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+h2{font-size:var(--fs-h2);line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.lead{font-size:1.125rem;color:var(--color-text-2);max-width:560px}
+.t-blue{color:var(--blue)}.t-red{color:var(--red)}
+.muted{color:var(--color-text-2)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;cursor:pointer;font-weight:600;font-size:.9375rem;text-decoration:none;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform 120ms var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-filled{background:var(--color-primary);color:var(--color-on-primary)}
+.btn-filled:hover{background:var(--color-primary-hover);box-shadow:var(--e1)}
+.btn-tonal{background:var(--color-primary-soft);color:var(--color-primary)}
+.btn-tonal:hover{box-shadow:var(--e1)}
+.btn-outlined{background:transparent;border:1px solid var(--color-outline);color:var(--color-primary)}
+.btn-outlined:hover{background:var(--color-primary-soft)}
+.btn-wa{background:var(--color-whatsapp);color:#fff}
+.btn-wa:hover{box-shadow:var(--e2)}
+.btn-text{background:none;color:var(--color-primary);padding:0 var(--s3)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* cards / chips */
+.card{background:var(--color-bg);border:1px solid var(--color-outline-soft);border-radius:var(--r-lg);padding:var(--s6)}
+.card.elev{border:0;box-shadow:var(--e1)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--s3);border:1px solid var(--color-outline);border-radius:var(--r-xs);font-size:var(--fs-small);font-weight:500;background:var(--color-bg);cursor:pointer;color:var(--color-text)}
+.chip:hover{background:var(--color-surface)}
+.chip .ms{font-size:18px;color:var(--color-primary)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:var(--r-pill);font-size:var(--fs-label);font-weight:600}
+.badge.ok{background:var(--color-success-soft);color:var(--color-success)}
+.badge.warn{background:var(--color-warning-soft);color:var(--color-warning)}
+.badge.bad{background:var(--color-danger-soft);color:var(--color-danger)}
+.badge.info{background:var(--color-primary-soft);color:var(--color-primary)}
+.example{display:inline-flex;align-items:center;gap:6px;background:var(--color-warning-soft);color:var(--color-warning);border-radius:var(--r-pill);padding:4px 12px;font-size:var(--fs-label);font-weight:600}
+
+/* ===== tela 1: busca ===== */
+.hero{display:grid;gap:var(--s10);align-items:center}
+@media (min-width:960px){.hero{grid-template-columns:1.1fr .9fr}}
+.search{display:flex;align-items:center;gap:var(--s3);min-height:56px;border:1px solid var(--color-outline);border-radius:var(--r-xl);padding:0 var(--s2) 0 var(--s5);background:var(--color-bg);box-shadow:var(--e1);transition:box-shadow var(--dur) var(--ease)}
+.search:focus-within{box-shadow:var(--e2);border-color:transparent}
+.search input{flex:1;border:0;outline:0;font-size:1.0625rem;min-width:0;height:54px;background:transparent}
+.search .ms{color:var(--color-text-2)}
+.suggest{margin-top:var(--s2);border-radius:var(--r-md);box-shadow:var(--e2);overflow:hidden;background:var(--color-bg)}
+.suggest button{display:flex;gap:var(--s3);align-items:center;width:100%;padding:var(--s3) var(--s4);border:0;background:none;text-align:left;cursor:pointer;min-height:56px}
+.suggest button:hover,.suggest button:focus-visible{background:var(--color-surface)}
+.suggest .ms{color:var(--color-text-3)}
+.suggest small{display:block;color:var(--color-text-2);font-size:var(--fs-small)}
+.trust{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-small);color:var(--color-text-2)}
+.trust .ms{font-size:18px;color:var(--color-success)}
+
+/* mock "perto de mim" */
+.phone{border:10px solid var(--color-text);border-radius:36px;padding:var(--s4);background:var(--color-bg);box-shadow:var(--e3);max-width:380px;margin:0 auto;width:100%}
+.phone .q{display:flex;gap:var(--s3);align-items:center;border-radius:var(--r-pill);box-shadow:var(--e1);padding:var(--s3) var(--s4);font-size:1.0625rem;margin-bottom:var(--s3)}
+.rank{list-style:none}
+.rank li{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-top:1px solid var(--color-outline-soft)}
+.pos{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.pos.g{background:var(--green)}.pos.b{background:var(--blue)}.pos.y{background:var(--yellow);color:var(--color-text)}.pos.r{background:var(--red)}
+.rank .nm{color:var(--color-link);font-weight:600}
+.stars{color:var(--color-star);letter-spacing:1px;font-size:.875rem}
+.rank .meta{font-size:var(--fs-small);color:var(--color-text-2)}
+.rank li.you .nm{color:var(--color-danger)}
+.rank li.you{background:var(--color-danger-soft);border-radius:var(--r-sm);padding-left:var(--s2);padding-right:var(--s2)}
+
+/* ===== tela 2: formulário ===== */
+.form-wrap{display:grid;gap:var(--s8)}
+@media (min-width:960px){.form-wrap{grid-template-columns:1fr 360px;align-items:start}}
+.picked{display:flex;gap:var(--s3);align-items:center;background:var(--color-surface);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin:var(--s5) 0}
+.picked .ms{color:var(--red)}
+.field{position:relative;margin-top:var(--s5)}
+.field label{position:absolute;left:12px;top:-9px;padding:0 4px;background:var(--color-bg);font-size:var(--fs-label);font-weight:500;color:var(--color-text-2)}
+.field input{width:100%;height:56px;border:1px solid #202124;border-radius:var(--r-xs);padding:0 var(--s4);font-size:1rem;background:var(--color-bg);transition:border-color var(--dur)}
+.field input:hover{border-color:#000}
+.field input:focus{outline:0;border:2px solid var(--color-primary);padding:0 15px}
+.field:focus-within label{color:var(--color-primary)}
+.field .help{font-size:var(--fs-label);color:var(--color-text-2);margin:6px 16px 0;display:flex;gap:6px;align-items:center}
+.field.err input{border:2px solid var(--color-danger);padding:0 15px}
+.field.err label,.field.err .help{color:var(--color-danger)}
+.field.ok .help{color:var(--color-success)}
+.prefix{position:absolute;left:16px;top:17px;color:var(--color-text-2);pointer-events:none}
+.field.has-prefix input{padding-left:52px}.field.has-prefix input:focus,.field.has-prefix.err input{padding-left:51px}
+.check{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s6) 0;cursor:pointer;font-size:.9375rem}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--color-primary);flex:none}
+.why{background:var(--color-primary-soft);border-radius:var(--r-lg);padding:var(--s6)}
+.why ul{list-style:none;display:grid;gap:var(--s3);margin-top:var(--s3)}
+.why li{display:flex;gap:var(--s3);font-size:.9375rem}
+.why .ms{color:var(--color-primary)}
+
+/* loading */
+.loading{text-align:center;padding:var(--s16) 0;max-width:420px;margin:0 auto}
+.dots4{display:flex;justify-content:center;gap:10px;margin-bottom:var(--s6)}
+.dots4 i{width:14px;height:14px;border-radius:50%;animation:b 1s var(--ease) infinite}
+.dots4 i:nth-child(1){background:var(--blue)}.dots4 i:nth-child(2){background:var(--red);animation-delay:.12s}
+.dots4 i:nth-child(3){background:var(--yellow);animation-delay:.24s}.dots4 i:nth-child(4){background:var(--green);animation-delay:.36s}
+@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lsteps{list-style:none;text-align:left;margin-top:var(--s6);display:grid;gap:var(--s3)}
+.lsteps li{display:flex;gap:var(--s3);align-items:center;color:var(--color-text-3)}
+.lsteps li.done{color:var(--color-text)}.lsteps li.done .ms{color:var(--color-success)}
+
+/* ===== tela 3: resultado ===== */
+.res-head{display:grid;gap:var(--s6);align-items:center}
+@media (min-width:860px){.res-head{grid-template-columns:auto 1fr}}
+.gauge{position:relative;width:200px;height:200px;margin:0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .val b{font-size:3.5rem;font-weight:750;line-height:1;letter-spacing:-.03em}
+.gauge .val small{display:block;font-size:var(--fs-small);color:var(--color-text-2)}
+.gauge circle.arc{transition:stroke-dashoffset 1.2s var(--ease)}
+.dims{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:var(--s5)}
+.dim{display:flex;flex-direction:column;gap:var(--s3)}
+.dim .hd{display:flex;justify-content:space-between;align-items:center}
+.dim .ic{width:40px;height:40px;border-radius:var(--r-sm);display:grid;place-items:center}
+.dim .ic.b{background:var(--color-primary-soft);color:var(--blue)}.dim .ic.r{background:var(--color-danger-soft);color:var(--red)}
+.dim .ic.y{background:var(--color-warning-soft);color:var(--color-warning)}.dim .ic.g{background:var(--color-success-soft);color:var(--green)}
+.dim .sc{font-size:1.75rem;font-weight:700}
+.dim .sc small{font-size:var(--fs-small);color:var(--color-text-2);font-weight:500}
+.bar{height:8px;border-radius:var(--r-pill);background:var(--color-surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;transition:width 1s var(--ease)}
+section.block{margin-top:var(--s12)}
+.block-hd{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s4)}
+.comp{list-style:none;border:1px solid var(--color-outline-soft);border-radius:var(--r-lg);overflow:hidden}
+.comp li{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;padding:var(--s4)}
+.comp li+li{border-top:1px solid var(--color-outline-soft)}
+.comp li.you{background:var(--color-danger-soft)}
+.comp .nums{text-align:right;font-size:var(--fs-small);color:var(--color-text-2)}
+.comp .nums b{display:block;color:var(--color-text);font-size:1rem}
+.filters{display:flex;gap:var(--s2);overflow-x:auto;padding-bottom:var(--s1);scrollbar-width:none}
+.filters .chip[aria-pressed="true"]{background:var(--color-primary-soft);border-color:transparent;color:var(--color-primary)}
+.actions{list-style:none;display:grid;gap:var(--s3)}
+.act{display:grid;grid-template-columns:auto 1fr;gap:var(--s4);align-items:start;padding:var(--s5)}
+.act .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-surface-2)}
+.act h3{font-size:var(--fs-title);font-weight:600}
+.act p{color:var(--color-text-2);font-size:.9375rem;margin-top:2px}
+.act .tags{display:flex;gap:var(--s2);margin-top:var(--s2);flex-wrap:wrap}
+
+/* planos */
+.plans{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.plan{display:flex;flex-direction:column;gap:var(--s4);position:relative}
+.plan.star{border:2px solid var(--color-primary)}
+.plan .flag{position:absolute;top:-13px;left:var(--s6)}
+.price{font-size:2.25rem;font-weight:750;letter-spacing:-.02em}
+.price small{font-size:1rem;color:var(--color-text-2);font-weight:500}
+.plan ul{list-style:none;display:grid;gap:var(--s2)}
+.plan li{display:flex;gap:var(--s2);font-size:.9375rem}
+.plan li .ms{font-size:20px;color:var(--color-success)}
+.plan .btn{margin-top:auto}
+.gabi{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;background:var(--color-success-soft);border-radius:var(--r-lg);padding:var(--s6);margin-top:var(--s6)}
+.gabi .av{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.25rem;flex:none}
+.gabi .tx{flex:1;min-width:200px}
+
+/* barra fixa mobile */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:var(--s2);padding:var(--s3) max(var(--s4),env(safe-area-inset-right)) calc(var(--s3) + env(safe-area-inset-bottom)) max(var(--s4),env(safe-area-inset-left));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--color-outline-soft)}
+.dock .btn{flex:1}
+body.res .dock{display:flex}
+@media (min-width:860px){body.res .dock{display:none}}
+footer{margin-top:var(--s16);padding-top:var(--s6);border-top:1px solid var(--color-outline-soft);font-size:var(--fs-label);color:var(--color-text-3)}
+.proto{position:fixed;right:12px;top:72px;z-index:30;display:flex;gap:4px;background:var(--color-text);border-radius:var(--r-pill);padding:4px}
+.proto button{border:0;background:none;color:#fff;font-size:11px;padding:4px 10px;border-radius:var(--r-pill);cursor:pointer}
+.proto button.on{background:#fff;color:var(--color-text)}
+@media (max-width:719px){.proto{top:auto;bottom:96px;right:8px}}
+.duo{display:grid;gap:var(--s6);margin-top:var(--s8)}@media(min-width:1000px){.duo{grid-template-columns:1fr 1.25fr;align-items:start}.duo .block{margin-top:0}}
+.duo .block-hd{flex-wrap:wrap;gap:8px}
+
+.tarja{display:flex;align-items:center;gap:12px;font-size:1.25rem;font-weight:700;color:#fff;padding:14px 20px;border-radius:14px;margin:0 0 20px}
+.tarja .tn{display:inline-flex;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);align-items:center;justify-content:center;font-size:1.1rem}
+.t-blue{background:#4285F4}.t-red{background:#EA4335}.t-yellow{background:#F9AB00}.t-green{background:#34A853}.t-purple{background:#6b4ce6}
+.pg{margin-top:var(--s12)!important;padding:24px;border-radius:20px;border:2px solid #eef0f4}
+.pg-blue{background:#f4f8ff}.pg-red{background:#fff6f5}.pg-yellow{background:#fffaeb}.pg-green{background:#f3fbf5}
+.pg .block-hd h2{display:none}
+#s-res{font-size:1.0625rem}
+@media(max-width:719px){.pg{padding:16px}.tarja{font-size:1.1rem}}
+.gbp-wrap{display:grid;gap:28px;align-items:center;margin-top:40px}
+@media(min-width:900px){.gbp-wrap{grid-template-columns:1fr 400px}}
+.gbp-txt h3{font-size:1.6rem;margin:0 0 10px}.gbp-txt p{color:var(--ink-2);font-size:1.05rem}.gbp-note{font-size:.85rem!important;color:var(--ink-3)!important}
+.gbp{background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.14);overflow:hidden;border:8px solid #202124;max-width:400px;width:100%;margin:0 auto;font-size:14px}
+.gbp-photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:90px 90px;gap:3px}
+.gbp-photos div{background-size:cover;background-position:center;position:relative}
+.gbp-photos .big{grid-row:span 2}
+.gbp-photos span{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.gbp-body{padding:14px 16px 16px}
+.gbp-body h4{font-size:1.35rem;margin:0 0 4px;font-weight:500}
+.gbp .st{color:#F9AB00;letter-spacing:1px}.gbp .mu{color:#4D5156}
+.gbp-rate b{font-weight:500}
+.gbp-open{margin-top:4px}.gbp-open .ok{color:#188038;font-weight:500}
+.gbp-btns{display:flex;justify-content:space-between;margin:14px 0 10px}
+.gbp-btns span{display:flex;flex-direction:column;align-items:center;gap:4px;color:#1a73e8;font-size:12px;font-weight:500}
+.gbp-btns i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#e8f0fe;display:flex;align-items:center;justify-content:center;font-size:20px}
+.gbp-tabs{display:flex;gap:16px;border-bottom:1px solid #e0e0e0;margin:6px 0 8px;font-size:13px;color:#4D5156}
+.gbp-tabs b{color:#1a73e8;border-bottom:3px solid #1a73e8;padding-bottom:6px;font-weight:500}
+.gbp-row{display:flex;gap:12px;align-items:center;padding:7px 0;color:#202124}
+.gbp-row i,.gbp-post i{font-style:normal;color:#1a73e8;font-size:20px}
+.gbp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.gbp-chips span{border:1px solid #dadce0;border-radius:16px;padding:4px 10px;font-size:12px}
+.gbp-rev{border-top:1px solid #eee;padding-top:10px}
+.gbp-rev .who{display:flex;gap:8px;align-items:center}.gbp-rev .av{width:26px;height:26px;border-radius:50%;background:#34A853;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.gbp-rev p{margin:6px 0}
+.gbp .reply{background:#f1f3f4;border-radius:10px;padding:8px 10px;font-size:13px}.gbp .reply p{margin:2px 0 0}
+.gbp-post{display:flex;gap:10px;margin-top:10px;background:#e8f0fe;border-radius:10px;padding:10px}.gbp-post p{margin:2px 0 0}
+.topband{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#1a73e8;color:#fff;padding:14px 20px;font-size:1.1rem;text-align:center;line-height:1.4}
+.topband b{font-weight:700}.topband .ms{font-size:24px}
+.topband a{background:#fff;color:#1a73e8;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
+@media(max-width:719px){.topband{font-size:.95rem;padding:12px 14px}}
+.map-real{padding:0!important;overflow:hidden;height:180px}.map-real iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.gsb{display:flex!important;align-items:center;gap:12px;background:#fff!important;border:1px solid #dfe1e5!important;border-radius:24px!important;height:48px;padding:0 16px!important;box-shadow:0 1px 6px rgba(32,33,36,.28)!important;font-size:16px;color:#202124}
+.gsb .gi{color:#9aa0a6;font-size:22px}.gsb .gq{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsb .gx{color:#70757a;font-size:22px}.gsb .gsep{width:1px;height:26px;background:#dadce0}
+.gsb .gm{color:#4285F4;font-size:24px}.gsb .gl{color:#34A853;font-size:22px}
+
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#" data-go="busca"><img src="grz-icon.svg" alt=""> GRZ <small>· Gestão Risco Zero</small></a>
+  <span class="seal">Especialistas em Perfil da Empresa no Google</span>
+</div></header>
+
+<nav class="proto" aria-label="Navegação do protótipo">
+  <button data-go="busca" class="on">1 Busca</button><button data-go="form">2 Dados</button><button data-go="load">3 Análise</button><button data-go="res">4 Resultado</button>
+</nav>
+
+<main>
+<!-- ============ 1. BUSCA ============ -->
+<section class="screen on" id="s-busca" aria-labelledby="h-busca">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Diagnóstico grátis · 1 minuto</p>
+      <h1 class="display" id="h-busca" style="margin:12px 0 16px">Por que seu concorrente aparece <span class="t-red">antes de você</span> no Google?</h1>
+      <p class="lead">Digite o nome do seu negócio. A gente analisa seu Perfil da Empresa e mostra o que fazer primeiro.</p>
+      <div style="margin-top:28px;max-width:560px">
+        <label for="q" class="eyebrow" style="display:block;margin-bottom:8px">Nome do negócio</label>
+        <div class="search">
+          <span class="ms" aria-hidden="true">search</span>
+          <input id="q" type="search" placeholder="Ex.: Oficina do Zé, Uberlândia" autocomplete="off" value="Oficina do Zé">
+          <button class="btn btn-filled" data-go="form" style="min-height:44px">Analisar</button>
+        </div>
+        <div class="suggest" role="listbox" aria-label="Sugestões (exemplo)">
+          <button role="option" data-go="form"><span class="ms" aria-hidden="true">location_on</span><span><b>Oficina do Zé</b><small>R. Halfeld, 120 · Centro, Uberlândia - MG</small></span></button>
+          <button role="option" data-go="form"><span class="ms" aria-hidden="true">location_on</span><span><b>Oficina do Zé Motos</b><small>Av. Rio Branco, 2300 · Uberlândia - MG</small></span></button>
+        </div>
+        <div class="trust">
+          <span><span class="ms" aria-hidden="true">check_circle</span>Sem cadastro de senha</span>
+          <span><span class="ms" aria-hidden="true">check_circle</span>Sem custo</span>
+          <span><span class="ms" aria-hidden="true">check_circle</span>Resultado na hora</span>
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      <div class="phone">
+        <div class="q"><span class="ms">search</span>oficina perto de mim</div>
+        <ol class="rank">
+          <li><span class="pos g">1</span><div><div class="nm">Auto Center Rápido</div><div class="meta"><span class="stars">★★★★★</span> 4,9 · Aberto</div></div></li>
+          <li><span class="pos b">2</span><div><div class="nm">Mecânica Bom Pneu</div><div class="meta"><span class="stars">★★★★☆</span> 4,6 · Aberto</div></div></li>
+          <li class="you"><span class="pos r">7</span><div><div class="nm">Você</div><div class="meta"><span class="stars">★★★☆☆</span> sem horário</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. FORMULÁRIO ============ -->
+<section class="screen" id="s-form" aria-labelledby="h-form">
+  <div class="steps" aria-label="Etapas"><span class="step done"><b>✓</b>Negócio</span><hr><span class="step on"><b>2</b>Seus dados</span><hr><span class="step"><b>3</b>Diagnóstico</span></div>
+  <div class="form-wrap">
+    <form id="f" novalidate class="card elev" style="padding:clamp(16px,3vw,28px)">
+      <h1 id="h-form">Pra quem a gente entrega o diagnóstico?</h1>
+      <p class="muted" style="margin-top:8px">Leva 20 segundos. Você vê o resultado aqui e recebe uma cópia no WhatsApp.</p>
+      <div class="picked"><span class="ms" aria-hidden="true">location_on</span><div><b>Oficina do Zé</b><div class="muted" style="font-size:.875rem">R. Halfeld, 120 · Centro, Uberlândia - MG</div></div><button type="button" class="btn btn-text" data-go="busca" style="margin-left:auto;min-height:44px">Trocar</button></div>
+
+      <div class="field" id="fl-nome"><label for="nome">Nome do negócio</label>
+        <input id="nome" name="nome" autocomplete="organization" value="Oficina do Zé" required>
+        <p class="help" id="h-nome">Como seus clientes conhecem você</p></div>
+      <div class="field" id="fl-cidade"><label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" autocomplete="address-level2" value="Uberlândia - MG" required>
+        <p class="help" id="h-cidade">Onde fica o negócio</p></div>
+      <div class="field has-prefix" id="fl-wa"><label for="wa">WhatsApp com DDD</label>
+        <span class="prefix">+55</span>
+        <input id="wa" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(32) 99999-9999" aria-describedby="h-wa" required>
+        <p class="help" id="h-wa">A Gabi, nossa especialista, manda o diagnóstico por aqui</p></div>
+
+      <label class="check"><input type="checkbox" id="ok" checked> <span>Aceito receber o diagnóstico e contato pelo WhatsApp.</span></label>
+      <p id="ok-err" class="help" style="display:none;color:var(--color-danger);font-size:.75rem;margin:-12px 0 16px">Marque o aceite pra receber o diagnóstico.</p>
+      <button class="btn btn-filled btn-block" type="submit">Ver meu diagnóstico <span class="ms sm" aria-hidden="true">arrow_forward</span></button>
+      <p class="muted" style="font-size:.75rem;margin-top:12px;text-align:center">Seus dados ficam só com a GRZ. Sem spam, e você pode pedir pra sair a qualquer hora.</p>
+    </form>
+    <aside class="why">
+      <h2>O que você vai ver</h2>
+      <ul>
+        <li><span class="ms" aria-hidden="true">speed</span>A nota do seu perfil, de 0 a 100</li>
+        <li><span class="ms" aria-hidden="true">leaderboard</span>Quem aparece na sua frente na cidade</li>
+        <li><span class="ms" aria-hidden="true">checklist</span>As ações que mais sobem sua posição</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 3. CARREGANDO ============ -->
+<section class="screen" id="s-load" aria-live="polite">
+  <div class="loading">
+    <div class="dots4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>Analisando seu perfil…</h1>
+    <ul class="lsteps">
+      <li class="done"><span class="ms" aria-hidden="true">check_circle</span>Perfil encontrado</li>
+      <li class="done"><span class="ms" aria-hidden="true">check_circle</span>Avaliações e respostas</li>
+      <li><span class="ms" aria-hidden="true">radio_button_unchecked</span>Comparando com concorrentes</li>
+      <li><span class="ms" aria-hidden="true">radio_button_unchecked</span>Montando seu plano de ações</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4. RESULTADO ============ -->
+<section class="screen" id="s-res" aria-labelledby="h-res">
+  <span class="example"><span class="ms sm" aria-hidden="true">info</span>Dados fictícios de exemplo</span>
+  <div class="tarja t-purple" style="margin-top:16px"><span class="tn">1</span> Sua nota no Google</div>
+  <div class="res-head card elev" style="margin-top:16px;padding:clamp(16px,3vw,28px)">
+    <div class="gauge" role="img" aria-label="Nota 58 de 100">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="var(--color-surface-2)" stroke-width="16"/>
+        <circle class="arc" id="arc" cx="100" cy="100" r="84" fill="none" stroke="var(--yellow)" stroke-width="16" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8"/>
+      </svg>
+      <div class="val"><div><b class="n">58</b><small>de 100</small></div></div>
+    </div>
+    <div>
+      <p class="eyebrow">Diagnóstico · Oficina do Zé · Uberlândia - MG</p>
+      <h1 id="h-res" style="margin:8px 0 12px">Seu perfil é encontrado, mas perde clientes pra 6 concorrentes.</h1>
+      <p class="lead">Dá pra subir rápido: 3 ações simples resolvem metade do problema.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <span class="badge warn"><span class="ms sm" aria-hidden="true">trending_down</span>7º em "oficina perto de mim"</span>
+        <span class="badge bad">12 avaliações sem resposta</span>
+        <span class="badge info">Analisado hoje</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="block pg pg-blue" aria-labelledby="h-dim">
+    <div class="tarja t-blue"><span class="tn">2</span> As 4 partes da sua nota</div>
+    <div class="block-hd"><h2 id="h-dim">As 4 partes da sua nota</h2></div>
+    <div class="dims">
+      <article class="card dim"><div class="hd"><span class="ic b"><span class="ms" aria-hidden="true">fact_check</span></span><span class="badge warn">Atenção</span></div>
+        <h3>Completude</h3><div class="sc n">62<small> /100</small></div><div class="bar"><i style="width:62%;background:var(--blue)"></i></div><p class="muted" style="font-size:.875rem">Faltam horário de sábado e serviços.</p></article>
+      <article class="card dim"><div class="hd"><span class="ic r"><span class="ms" aria-hidden="true">reviews</span></span><span class="badge bad">Crítico</span></div>
+        <h3>Reputação</h3><div class="sc n">41<small> /100</small></div><div class="bar"><i style="width:41%;background:var(--red)"></i></div><p class="muted" style="font-size:.875rem">4,1 estrelas e 12 avaliações sem resposta.</p></article>
+      <article class="card dim"><div class="hd"><span class="ic y"><span class="ms" aria-hidden="true">photo_camera</span></span><span class="badge warn">Atenção</span></div>
+        <h3>Conteúdo</h3><div class="sc n">48<small> /100</small></div><div class="bar"><i style="width:48%;background:var(--yellow)"></i></div><p class="muted" style="font-size:.875rem">Última foto há 8 meses. Nenhuma postagem.</p></article>
+      <article class="card dim"><div class="hd"><span class="ic g"><span class="ms" aria-hidden="true">visibility</span></span><span class="badge ok">Bom</span></div>
+        <h3>Visibilidade</h3><div class="sc n">81<small> /100</small></div><div class="bar"><i style="width:81%;background:var(--green)"></i></div><p class="muted" style="font-size:.875rem">Categoria certa e endereço no mapa.</p></article>
+    </div>
+  </section>
+
+  <section class="block pg pg-red" aria-labelledby="h-comp">
+    <div class="tarja t-red"><span class="tn">3</span> Quem aparece na sua frente</div>
+    <div class="block-hd"><div><h2 id="h-comp">Quem aparece na sua frente</h2><p class="muted">Busca "oficina perto de mim" no Centro</p></div></div>
+    <ol class="comp">
+      <li><span class="pos g">1</span><div><b>Auto Center Rápido</b><div class="meta"><span class="stars">★★★★★</span> <span class="muted">4,9</span></div></div><div class="nums n"><b>412</b>avaliações</div></li>
+      <li><span class="pos b">2</span><div><b>Mecânica Bom Pneu</b><div class="meta"><span class="stars">★★★★☆</span> <span class="muted">4,6</span></div></div><div class="nums n"><b>236</b>avaliações</div></li>
+      <li><span class="pos y">3</span><div><b>Udi Car Service</b><div class="meta"><span class="stars">★★★★☆</span> <span class="muted">4,5</span></div></div><div class="nums n"><b>188</b>avaliações</div></li>
+      <li class="you"><span class="pos r">7</span><div><b>Oficina do Zé (você)</b><div class="meta"><span class="stars">★★★★☆</span> <span class="muted">4,1</span></div></div><div class="nums n"><b>54</b>avaliações</div></li>
+    </ol>
+  </section>
+
+  <section class="block pg pg-yellow" aria-labelledby="h-act">
+    <div class="tarja t-yellow"><span class="tn">4</span> O que fazer primeiro</div>
+    <div class="block-hd"><div><h2 id="h-act">O que fazer primeiro</h2><p class="muted">Em ordem de impacto na sua posição</p></div>
+      <div class="filters" role="group" aria-label="Filtrar ações"><button class="chip" aria-pressed="true">Todas · 5</button><button class="chip" aria-pressed="false">Alto impacto · 3</button><button class="chip" aria-pressed="false">Rápidas · 2</button></div></div>
+    <ul class="actions">
+      <li class="card act"><span class="ico" style="color:var(--red)"><span class="ms" aria-hidden="true">forum</span></span><div><h3>Responder as 12 avaliações paradas</h3><p>Quem responde aparece mais. Comece pelas 3 negativas.</p><div class="tags"><span class="badge bad">Impacto alto</span><span class="badge info">~30 min</span></div></div></li>
+      <li class="card act"><span class="ico" style="color:var(--color-warning)"><span class="ms" aria-hidden="true">add_a_photo</span></span><div><h3>Postar 10 fotos novas da oficina</h3><p>Fachada, equipe e serviço feito. Perfil com foto recente recebe mais cliques.</p><div class="tags"><span class="badge bad">Impacto alto</span><span class="badge info">~1 h</span></div></div></li>
+      <li class="card act"><span class="ico" style="color:var(--blue)"><span class="ms" aria-hidden="true">schedule</span></span><div><h3>Completar horário de sábado</h3><p>Hoje o Google mostra "horário não informado".</p><div class="tags"><span class="badge bad">Impacto alto</span><span class="badge ok">5 min</span></div></div></li>
+      <li class="card act"><span class="ico" style="color:var(--blue)"><span class="ms" aria-hidden="true">build</span></span><div><h3>Cadastrar os serviços com preço</h3><p>Freio, suspensão, troca de óleo: palavras que o cliente busca.</p><div class="tags"><span class="badge warn">Impacto médio</span><span class="badge info">~20 min</span></div></div></li>
+      <li class="card act"><span class="ico" style="color:var(--green)"><span class="ms" aria-hidden="true">campaign</span></span><div><h3>Publicar 1 novidade por semana</h3><p>Mantém o perfil "vivo" pro Google.</p><div class="tags"><span class="badge warn">Impacto médio</span><span class="badge ok">Rápida</span></div></div></li>
+    </ul>
+  </section>
+
+  <section class="block pg pg-blue" aria-labelledby="h-gbp">
+    <div class="tarja t-blue"><span class="tn">5</span> Assim vai ficar o seu perfil no Google</div>
+    <div class="block-hd"><h2 id="h-gbp">Assim vai ficar o seu perfil no Google</h2></div>
+    <div class="gbp-wrap">
+      <div class="gbp-txt">
+        <h3>Perfil completo, do jeito que o cliente gosta de encontrar</h3>
+        <p>Fotos da fachada e do serviço, nota alta, horário certo, telefone, rota, serviços cadastrados, avaliações respondidas e novidades toda semana. É isso que a GRZ deixa pronto para você.</p>
+        <p class="gbp-note">Ilustração com dados de exemplo.</p>
+      </div>
+      <div class="gbp" aria-label="Exemplo de perfil completo">
+        <div class="gbp-photos"><div class="big" style="background-image:url(fachada-oficina.jpg)"></div><div style="background-image:url(perfil-interior.jpg)"></div><div style="background-image:url(perfil-servico.jpg)"><span>+48</span></div></div>
+        <div class="gbp-body">
+          <h4>Oficina do Zé</h4>
+          <div class="gbp-rate"><b>4,8</b> <span class="st">★★★★★</span> <span class="mu">(127)</span></div>
+          <div class="mu">Oficina mecânica · Centro</div>
+          <div class="gbp-open"><span class="ok">Aberto</span> · Fecha às 18:00</div>
+          <div class="gbp-btns"><span><i class="ms">directions</i>Rotas</span><span><i class="ms">call</i>Ligar</span><span><i class="ms">language</i>Site</span><span><i class="ms">bookmark</i>Salvar</span><span><i class="ms">share</i>Enviar</span></div>
+          <div class="gbp-tabs"><b>Visão geral</b><span>Avaliações</span><span>Fotos</span><span>Serviços</span></div>
+          <div class="gbp-row"><i class="ms">location_on</i>Rua Exemplo, 123 · Centro</div>
+          <div class="gbp-row"><i class="ms">schedule</i>Seg a sex 8h–18h · Sáb 8h–12h</div>
+          <div class="gbp-row"><i class="ms">call</i>(34) 3000-0000</div>
+          <div class="gbp-row"><i class="ms">language</i>oficinadoze.com.br</div>
+          <div class="gbp-chips"><span>Troca de óleo</span><span>Freios</span><span>Suspensão</span><span>Alinhamento</span></div>
+          <div class="gbp-rev"><div class="who"><span class="av">M</span><b>Marcos A.</b> <span class="st">★★★★★</span></div><p>Atendimento rápido e preço justo. Resolveram no mesmo dia.</p>
+            <div class="reply"><b>Resposta do proprietário</b><p>Obrigado, Marcos! Volte sempre. 🔧</p></div></div>
+          <div class="gbp-post"><i class="ms">campaign</i><div><b>Novidade · há 2 dias</b><p>Revisão de férias com 10% de desconto até sexta.</p></div></div>
+        </div>
+  </section>
+  <section class="block pg pg-green" id="planos" aria-labelledby="h-plan">
+    <div class="tarja t-green"><span class="tn">6</span> Quer que a gente faça por você?</div>
+    <div class="block-hd"><div><h2 id="h-plan">Quer que a gente faça por você?</h2><p class="muted">A GRZ cuida do seu Perfil da Empresa todo mês.</p></div></div>
+    <div class="plans">
+      <article class="card plan"><h3 class="eyebrow">Bronze</h3>
+        <div class="price n">R$ 49,00<small>/mês</small></div>
+        <ul><li><span class="ms" aria-hidden="true">check</span>Respostas às avaliações</li><li><span class="ms" aria-hidden="true">check</span>Perfil completo e atualizado</li><li><span class="ms" aria-hidden="true">check</span>Sua nota acompanhada no app, no celular ou no computador</li></ul>
+        <a class="btn btn-outlined btn-block" href="https://wa.me/5532999228943?text=Oi%20Gabi!%20Vi%20o%20diagn%C3%B3stico%20da%20Oficina%20do%20Z%C3%A9%20e%20quero%20o%20plano%20Bronze." target="_blank" rel="noopener">Quero o Bronze</a></article>
+      <article class="card plan star"><span class="badge info flag" style="background:var(--color-primary);color:#fff">Mais completo</span><h3 class="eyebrow">Ouro</h3>
+        <div class="price n">R$ 99,00<small>/mês</small></div>
+        <p style="margin:4px 0 0;font-weight:600">Fidelidade de 12 meses · site incluso</p>
+        <ul><li><span class="ms" aria-hidden="true">check</span>Tudo do Bronze</li><li><span class="ms" aria-hidden="true">check</span>Site profissional do seu negócio</li><li><span class="ms" aria-hidden="true">check</span>Fotos e novidades toda semana</li></ul>
+        <a class="btn btn-filled btn-block" href="https://wa.me/5532999228943?text=Oi%20Gabi!%20Vi%20o%20diagn%C3%B3stico%20da%20Oficina%20do%20Z%C3%A9%20e%20quero%20o%20plano%20Ouro." target="_blank" rel="noopener">Quero o Ouro</a></article>
+    </div>
+    <div class="gabi"><span class="av" aria-hidden="true">G</span>
+      <div class="tx"><b>Ficou com dúvida? Fala com a Gabi.</b><div class="muted">Ela já está com o seu diagnóstico e responde no WhatsApp.</div></div>
+      <a class="btn btn-wa" href="https://wa.me/5532999228943?text=Oi%20Gabi!%20Acabei%20de%20ver%20o%20diagn%C3%B3stico%20da%20Oficina%20do%20Z%C3%A9." target="_blank" rel="noopener"><span class="ms sm" aria-hidden="true">chat</span>Conversar no WhatsApp</a></div>
+  </section>
+  <footer>GRZ · Gestão Risco Zero. Diagnóstico baseado em dados públicos do Perfil da Empresa. A GRZ é independente e não tem vínculo com o Google. Google é marca da Google LLC.</footer>
+</section>
+</main>
+
+<div class="dock" aria-label="Ações rápidas">
+  <a class="btn btn-tonal" href="#planos">Ver planos</a>
+  <a class="btn btn-wa" href="https://wa.me/5532999228943?text=Oi%20Gabi!%20Acabei%20de%20ver%20meu%20diagn%C3%B3stico." target="_blank" rel="noopener"><span class="ms sm" aria-hidden="true">chat</span>Falar com a Gabi</a>
+</div>
+
+<script>
+const screens=["busca","form","load","res"];
+function go(id){
+  screens.forEach(s=>document.getElementById("s-"+s).classList.toggle("on",s===id));
+  document.querySelectorAll(".proto button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+  document.body.classList.toggle("res",id==="res");
+  window.scrollTo({top:0});
+  if(id==="load") setTimeout(()=>go("res"),1800);
+  if(id==="res") requestAnimationFrame(()=>{document.getElementById("arc").style.strokeDashoffset=527.8*(1-.58)});
+  history.replaceState(null,"","#"+id);
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t){e.preventDefault();go(t.dataset.go)}});
+document.querySelectorAll(".filters .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll(".filters .chip").forEach(x=>x.setAttribute("aria-pressed",x===c))}));
+
+/* WhatsApp com DDD: máscara + validação */
+const DDD=new Set([11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99]);
+const mask=d=>{d=d.slice(0,11);if(d.length<=2)return d?"("+d:"";if(d.length<=7)return`(${d.slice(0,2)}) ${d.slice(2)}`;return`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`};
+function checkWa(v){const d=v.replace(/\D/g,"").replace(/^55(?=\d{11}$)/,"");
+  if(!d)return"Informe seu WhatsApp com DDD";
+  if(d.length<11)return"Faltam números. Use DDD + 9 dígitos, ex.: (32) 99999-9999";
+  if(!DDD.has(+d.slice(0,2)))return"Esse DDD não existe. Confira os 2 primeiros números";
+  if(d[2]!=="9")return"Celular começa com 9 depois do DDD";
+  return""}
+const wa=document.getElementById("wa");
+wa.addEventListener("input",()=>{wa.value=mask(wa.value.replace(/\D/g,""));const fl=document.getElementById("fl-wa");if(fl.classList.contains("err")&&!checkWa(wa.value))setField("wa","",true)});
+wa.addEventListener("blur",()=>wa.value&&setField("wa",checkWa(wa.value)));
+const helps={nome:"Como seus clientes conhecem você",cidade:"Onde fica o negócio",wa:"A Gabi, nossa especialista, manda o diagnóstico por aqui"};
+function setField(k,msg,okNow){const fl=document.getElementById("fl-"+(k==="wa"?"wa":k)),h=document.getElementById("h-"+k);
+  fl.classList.toggle("err",!!msg);fl.classList.toggle("ok",!msg&&k==="wa");
+  document.getElementById(k).setAttribute("aria-invalid",!!msg);
+  h.innerHTML=msg?'<span class="ms sm" aria-hidden="true">error</span>'+msg:(k==="wa"&&!msg?'<span class="ms sm" aria-hidden="true">check_circle</span>Número válido':helps[k])}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
+  const n=document.getElementById("nome").value.trim(),c=document.getElementById("cidade").value.trim();
+  setField("nome",n.length<2?"Informe o nome do negócio":"");setField("cidade",c.length<2?"Informe a cidade":"");
+  const w=checkWa(wa.value);setField("wa",w);
+  const ok=document.getElementById("ok").checked;
+  document.getElementById("ok-err").style.display=ok?"none":"block";
+  const first=document.querySelector(".field.err input");if(first){first.focus();return}
+  if(ok)go("load")});
+const h=location.hash.slice(1);if(screens.includes(h))go(h);
+</script>
+</body>
+</html>
