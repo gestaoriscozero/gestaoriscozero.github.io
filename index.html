@@ -10,20 +10,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GRZ · Gestão Risco Zero">
 <link rel="canonical" href="https://gestaoriscozero.github.io/">
-<meta property="og:image" content="https://gestaoriscozero.github.io/og-grz-v2.jpg">
-<meta property="og:image:secure_url" content="https://gestaoriscozero.github.io/og-grz-v2.jpg">
+<meta property="og:image" content="https://gestaoriscozero.github.io/og-grz-v3.jpg">
+<meta property="og:image:secure_url" content="https://gestaoriscozero.github.io/og-grz-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo do GRZ, site oficial">
-<meta property="og:image" content="https://gestaoriscozero.github.io/og-grz-v2-sq.jpg">
-<meta property="og:image:secure_url" content="https://gestaoriscozero.github.io/og-grz-v2-sq.jpg">
+<meta property="og:image" content="https://gestaoriscozero.github.io/og-grz-v3-sq.jpg">
+<meta property="og:image:secure_url" content="https://gestaoriscozero.github.io/og-grz-v3-sq.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Logo do GRZ, site oficial">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gestaoriscozero.github.io/og-grz-v2.jpg">
+<meta name="twitter:image" content="https://gestaoriscozero.github.io/og-grz-v3.jpg">
 <link rel="icon" href="grz-icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <meta name="theme-color" content="#FFFFFF">
@@ -271,6 +271,21 @@ footer p{max-width:620px}
 .gsb .gi{color:#9aa0a6;font-size:22px}.gsb .gq{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gsb .gx{color:#70757a;font-size:22px}.gsb .gsep{width:1px;height:26px;background:#dadce0}
 .gsb .gm{color:#4285F4;font-size:24px}.gsb .gl{color:#34A853;font-size:22px}
+.final{background:linear-gradient(135deg,#0b3d91 0%,#1a56d6 60%,#1a73e8 100%)!important;position:relative;padding:72px 0 64px!important}
+.final .fbar{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)}
+.f-kicker{display:inline-flex;align-items:center;gap:8px;background:#EA4335;color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;font-size:15px;margin-bottom:20px}
+.final h2{max-width:900px!important;line-height:1.12}
+.f-hl{color:#FF6B5E}
+.final p{font-size:20px!important;max-width:640px;margin:18px auto 0!important;opacity:1!important}
+.f-go{background:#FBBC05!important;color:#202124!important;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.f-go:hover{background:#ffd04d!important}
+.f-wa{background:#128C4A!important;color:#fff!important;font-weight:700}
+.f-wa .ms{color:#fff!important}
+.f-checks{list-style:none;padding:0;margin:22px 0 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:15px}
+.f-checks li{display:flex;align-items:center;gap:6px}.f-checks .ms{color:#34A853;background:#fff;border-radius:50%;font-size:20px}
+.f-robo{position:absolute;right:max(16px,calc(50% - 700px));bottom:0;height:78%;max-height:420px;pointer-events:none}
+@media(max-width:1100px){.f-robo{display:none}}
+.f-wa:hover{background:#0e7a40!important}
 </style>
 </head>
 <body>
@@ -470,14 +485,17 @@ footer p{max-width:620px}
 </section>
 
 <section class="final">
+  <div class="fbar"></div>
+  <img class="f-robo" src="robo-grz.png" alt="Robô do GRZ apresentando">
   <div class="wrap">
-    <img class="mascot" src="grz-icon.svg" alt="">
-    <h2>Que nota o seu perfil no Google tira?</h2>
-    <p>Descubra em 30 segundos. Grátis e sem compromisso.</p>
+    <span class="f-kicker"><span class="ms" aria-hidden="true">schedule</span>Enquanto você lê isto…</span>
+    <h2>Hoje alguém procurou o seu serviço no Google. <span class="f-hl">E ligou para o seu concorrente.</span></h2>
+    <p>Descubra em 30 segundos por que ele não encontrou você e o que fazer para virar o jogo.</p>
     <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="https://hub.riscozero.app/" target="_blank" rel="noopener">Fazer diagnóstico grátis <span class="ms" aria-hidden="true">arrow_forward</span></a>
-      <a class="btn btn-wa btn-lg wa" href="#" data-msg="Olá, Gabi! Vim pelo site do GRZ."><span class="ms" aria-hidden="true">chat</span>Falar com a Gabi</a>
+      <a class="btn btn-lg f-go" href="https://hub.riscozero.app/" target="_blank" rel="noopener">Quero meu diagnóstico grátis <span class="ms" aria-hidden="true">arrow_forward</span></a>
+      <a class="btn btn-lg f-wa wa" href="#" data-msg="Olá, Gabi! Vim pelo site do GRZ."><span class="ms" aria-hidden="true">chat</span>Falar com a Gabi agora</a>
     </div>
+    <ul class="f-checks"><li><span class="ms">check_circle</span>Grátis</li><li><span class="ms">check_circle</span>Sem cartão</li><li><span class="ms">check_circle</span>Sem senha do Google</li></ul>
   </div>
 </section>
 </main>
